@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARKSCREEN | Cinema Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>DARK<span>SCREEN</span></h2>
+            <p>CINEMA MANAGEMENT SYSTEM</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#films">Manajemen Film</a>
+            <a href="#studios">Studio Bioskop</a>
+            <a href="#laporan">Laporan Penjualan</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>ADMINISTRATOR</p>
+            <strong>Admin DARKSCREEN</strong>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">CINEMA MANAGEMENT</p>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="admin-info">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">WELCOME TO DARKSCREEN</p>
+                <h2>Manage Your Cinema Experience</h2>
+                <p>
+                    Kelola informasi film, studio, jadwal tayang,
+                    dan data penjualan tiket bioskop melalui
+                    satu sistem manajemen.
+                </p>
+            </div>
+
+            <div class="welcome-mark">DS</div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+            <div class="stat-card">
+                <p>TOTAL FILM</p>
+                <h2 id="totalFilm">0</h2>
+                <span>Film terdaftar</span>
+            </div>
+
+            <div class="stat-card">
+                <p>TOTAL STUDIO</p>
+                <h2 id="totalStudio">0</h2>
+                <span>Studio tersedia</span>
+            </div>
+
+            <div class="stat-card">
+                <p>TOTAL TIKET</p>
+                <h2 id="totalTiket">0</h2>
+                <span>Tiket tercatat</span>
+            </div>
+
+            <div class="stat-card">
+                <p>TOTAL PENDAPATAN</p>
+                <h2 id="totalPendapatan">Rp0</h2>
+                <span>Total nilai tiket</span>
+            </div>
+        </section>
+
+
+        <!-- FILM AND CHART -->
+        <section class="content-grid">
+
+            <!-- FILM MANAGEMENT -->
+            <div class="panel" id="films">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">MOVIE DATABASE</p>
+                        <h2>Manajemen Film</h2>
+                    </div>
+
+                    <button class="primary-btn" onclick="tambahFilm()">
+                        + Tambah Film
+                    </button>
+                </div>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchFilm"
+                        placeholder="Cari judul film..."
+                    >
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>JUDUL FILM</th>
+                                <th>GENRE</th>
+                                <th>DURASI</th>
+                                <th>RATING</th>
+                                <th>AKSI</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="filmTable">
+                            <tr>
+                                <td colspan="5">Memuat data film...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <!-- SALES CHART -->
+            <div class="panel chart-panel">
+                <p class="eyebrow">SALES OVERVIEW</p>
+                <h2>Grafik Penjualan Tiket</h2>
+                <canvas id="salesChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- STUDIO -->
+        <section class="panel lower-panel" id="studios">
+            <div>
+                <p class="eyebrow">CINEMA FACILITIES</p>
+                <h2>Studio Bioskop</h2>
+            </div>
+
+            <div class="studio-grid">
+                <div class="studio-card">
+                    <span>STUDIO 01</span>
+                    <h3>Studio Regular</h3>
+                    <p>Kapasitas 100 Kursi</p>
+                </div>
+
+                <div class="studio-card">
+                    <span>STUDIO 02</span>
+                    <h3>Studio Premium</h3>
+                    <p>Kapasitas 80 Kursi</p>
+                </div>
+
+                <div class="studio-card">
+                    <span>STUDIO 03</span>
+                    <h3>Studio Deluxe</h3>
+                    <p>Kapasitas 60 Kursi</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- KATALOG FILM -->
+        <section class="poster-section" id="katalog-film">
+            <div class="poster-heading">
+                <div>
+                    <span class="section-label">NOW SHOWING</span>
+                    <h2>Katalog Film</h2>
+                    <p>Temukan film pilihan di DARKSCREEN Cinema</p>
+                </div>
+            </div>
+
+            <div class="poster-grid" id="posterGrid">
+                <p>Memuat katalog film...</p>
+            </div>
+        </section>
+
+
+        <!-- LAPORAN PENJUALAN -->
+        <section class="panel lower-panel" id="laporan">
+            <p class="eyebrow">TRANSACTION REPORT</p>
+            <h2>Laporan Penjualan</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Booking</th>
+                            <th>Nama Pelanggan</th>
+                            <th>Film</th>
+                            <th>Tanggal</th>
+                            <th>Jam</th>
+                            <th>Kursi</th>
+                            <th>Harga</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="laporanTable">
+                        <tr>
+                            <td colspan="8">Memuat laporan...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 DARKSCREEN Cinema Management System</p>
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
